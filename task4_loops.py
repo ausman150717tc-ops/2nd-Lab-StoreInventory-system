@@ -172,6 +172,31 @@ def stock_console():
                     f"{sku} | {item['name']} | "
                     f"{item['qty']} | P{item['price']:,.2f}"
                 )
+        elif command == "UPDATE":
+            if len(parts) < 3:
+                print("Missing details")
+                continue
+
+            sku = parts[1].upper()
+
+            try:
+                qty = int(parts[2])
+                if qty < 0:
+                    raise ValueError
+            except ValueError:
+                print("Invalid quantity")
+                continue
+
+            if sku not in stock:
+                print(f"Unknown SKU: {sku}")
+                continue
+
+            stock[sku]["qty"] = qty
+
+            print(
+                f"Updated: {stock[sku]['name']} "
+                f"now {stock[sku]['qty']}"
+            )
 
         elif command == "REPORT":
             if not stock:

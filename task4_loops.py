@@ -161,6 +161,17 @@ def stock_console():
                 f"Restocked: {stock[sku]['name']} "
                 f"now {stock[sku]['qty']}"
             )
+        elif command == "VIEW":
+            if not stock:
+                print("No items")
+                continue
+
+            for sku in sorted(stock):
+                item = stock[sku]
+                print(
+                    f"{sku} | {item['name']} | "
+                    f"{item['qty']} | P{item['price']:,.2f}"
+                )
 
         elif command == "REPORT":
             if not stock:
